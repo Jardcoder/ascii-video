@@ -6,11 +6,11 @@
 
 <a name="español"></a>
 
-## Convierte video a arte ASCII. Frame a frame. Color completo.
+## Convierte video en arte ASCII a todo color
 
-CLI + interfaz web local. Seis modos de renderizado. Salida en MP4.
+Se usa desde la terminal o desde una interfaz web local, tiene seis modos de render y entrega un MP4.
 
-No es un previsualizador de terminal — es un renderer que produce archivos de video reales con la estética ASCII intacta: cada frame procesado individualmente, codificado con ffmpeg, listo para exportar o editar.
+Procesa cada frame por separado y lo codifica con ffmpeg, así que el resultado es un archivo de video que puedes editar o publicar, no una vista previa en la terminal.
 
 ---
 
@@ -45,7 +45,7 @@ sudo apt install ffmpeg
 
 ---
 
-### Uso — CLI
+### Uso desde la terminal
 
 ```bash
 python3 ascii_video.py input.mp4 output.mp4
@@ -54,7 +54,7 @@ python3 ascii_video.py input.mp4 output.mp4 --mode rich --cols 220 --contrast 4.
 python3 ascii_video.py input.mp4 output.mp4 --mode halfblock --gamma 0.4 --stretch
 ```
 
-### Uso — Interfaz web
+### Uso desde la interfaz web
 
 ```bash
 python3 app.py
@@ -71,14 +71,14 @@ Abre en `http://localhost:7860`. Presets incluidos: **Cyberpunk Matrix**, **Clea
 | `--mode` | `rich` | Modo de renderizado |
 | `--cols` | `160` | Columnas de caracteres |
 | `--font-size` | `10` | Tamaño de fuente en px |
-| `--contrast` | `2.0` | CLAHE clip limit — controla el contraste local |
+| `--contrast` | `2.0` | Límite de recorte de CLAHE (contraste local) |
 | `--stretch` | off | Normaliza el histograma de luminancia post-CLAHE. Útil en videos muy oscuros. |
 | `--saturation` | `1.0` | Multiplica la saturación HSV (`2.5` = colores más vivos) |
 | `--brightness` | `1.0` | Multiplica el brillo HSV |
 | `--gamma` | `1.0` | Corrección gamma del color (`< 1` levanta las sombras, ej. `0.4`) |
 | `--bg-fill` | `0.0` | Relleno de fondo por celda (`0.0` = negro, `1.0` = color completo) |
 | `--out-res` | nativo | Resolución del MP4 final. Ej: `1920x1080` |
-| `--crf` | `18` | Calidad H.264 — menor valor = mayor calidad y peso |
+| `--crf` | `18` | Calidad H.264: a menor valor, más calidad y más peso |
 
 ---
 
@@ -107,7 +107,7 @@ python3 ascii_video.py clip.mp4 out.mp4 --mode halfblock --cols 180 --gamma 0.5 
 
 Los modos `rich`, `classic`, `blocks`, `halfblock` y `braille` usan fuentes monoespaciadas estándar del sistema (Menlo, Monaco, DejaVu Sans Mono).
 
-El modo `matrix` requiere una fuente con soporte CJK para renderizar correctamente los caracteres Katakana half-width. Se recomienda **[Source Han Code JP](https://github.com/adobe-fonts/source-han-code-jp)** — colocarla en `~/Library/Fonts/` en macOS o `/usr/local/share/fonts/` en Linux.
+El modo `matrix` requiere una fuente con soporte CJK para renderizar correctamente los caracteres Katakana half-width. Se recomienda **[Source Han Code JP](https://github.com/adobe-fonts/source-han-code-jp)**, instalada en `~/Library/Fonts/` en macOS o en `/usr/local/share/fonts/` en Linux.
 
 Sin la fuente CJK, el modo `matrix` cae a la fuente monoespaciada del sistema con resultados degradados.
 
@@ -120,22 +120,22 @@ Sin la fuente CJK, el modo `matrix` cae a la fuente monoespaciada del sistema co
 - `Pillow`
 - `NumPy`
 - `ffmpeg` (en PATH)
-- `gradio` — solo necesario para `app.py`
+- `gradio` (solo para `app.py`)
 
 ---
 
-Hecho en el taller. — **[Jardium](https://jardium.com)**
+Hecho en el taller de **[Jardium](https://jardium.com)**.
 
 ---
 ---
 
 <a name="english"></a>
 
-## Converts video to ASCII art. Frame by frame. Full color.
+## Turns video into full-color ASCII art
 
-CLI + local web interface. Six render modes. MP4 output.
+It runs from the terminal or from a local web interface, has six render modes and outputs MP4.
 
-Not a terminal previewer — a renderer that produces real video files with the ASCII aesthetic intact: each frame processed individually, encoded with ffmpeg, ready to export or edit.
+Each frame is processed on its own and encoded with ffmpeg, so you get a video file you can edit or publish, not a preview in the terminal.
 
 ---
 
@@ -170,7 +170,7 @@ sudo apt install ffmpeg
 
 ---
 
-### Usage — CLI
+### Usage from the terminal
 
 ```bash
 python3 ascii_video.py input.mp4 output.mp4
@@ -179,7 +179,7 @@ python3 ascii_video.py input.mp4 output.mp4 --mode rich --cols 220 --contrast 4.
 python3 ascii_video.py input.mp4 output.mp4 --mode halfblock --gamma 0.4 --stretch
 ```
 
-### Usage — Web interface
+### Usage from the web interface
 
 ```bash
 python3 app.py
@@ -196,14 +196,14 @@ Opens at `http://localhost:7860`. Included presets: **Cyberpunk Matrix**, **Clea
 | `--mode` | `rich` | Render mode |
 | `--cols` | `160` | Character columns |
 | `--font-size` | `10` | Font size in px |
-| `--contrast` | `2.0` | CLAHE clip limit — controls local contrast |
+| `--contrast` | `2.0` | CLAHE clip limit (local contrast) |
 | `--stretch` | off | Normalize luminance histogram post-CLAHE. Useful for dark footage. |
 | `--saturation` | `1.0` | HSV saturation multiplier (`2.5` = vivid colors) |
 | `--brightness` | `1.0` | HSV brightness multiplier |
 | `--gamma` | `1.0` | Color gamma correction (`< 1` lifts shadows, e.g. `0.4`) |
 | `--bg-fill` | `0.0` | Per-cell background fill (`0.0` = black, `1.0` = full color) |
 | `--out-res` | native | Final MP4 resolution. E.g: `1920x1080` |
-| `--crf` | `18` | H.264 quality — lower value = higher quality and file size |
+| `--crf` | `18` | H.264 quality: lower values mean better quality and bigger files |
 
 ---
 
@@ -232,7 +232,7 @@ python3 ascii_video.py clip.mp4 out.mp4 --mode halfblock --cols 180 --gamma 0.5 
 
 Modes `rich`, `classic`, `blocks`, `halfblock`, and `braille` use standard system monospace fonts (Menlo, Monaco, DejaVu Sans Mono).
 
-The `matrix` mode requires a CJK-capable font to correctly render half-width Katakana characters. **[Source Han Code JP](https://github.com/adobe-fonts/source-han-code-jp)** is recommended — place it in `~/Library/Fonts/` on macOS or `/usr/local/share/fonts/` on Linux.
+The `matrix` mode requires a CJK-capable font to correctly render half-width Katakana characters. We recommend **[Source Han Code JP](https://github.com/adobe-fonts/source-han-code-jp)**, installed in `~/Library/Fonts/` on macOS or `/usr/local/share/fonts/` on Linux.
 
 Without the CJK font, `matrix` mode falls back to the system monospace with degraded output.
 
@@ -245,8 +245,8 @@ Without the CJK font, `matrix` mode falls back to the system monospace with degr
 - `Pillow`
 - `NumPy`
 - `ffmpeg` (on PATH)
-- `gradio` — only required for `app.py`
+- `gradio` (only for `app.py`)
 
 ---
 
-Built in the workshop. — **[Jardium](https://jardium.com)**
+Built in the **[Jardium](https://jardium.com)** workshop.
